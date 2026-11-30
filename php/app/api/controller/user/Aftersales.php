@@ -174,7 +174,7 @@ class Aftersales extends IndexBaseController
     public function detail(): Response
     {
         $id = $this->request->all('id/d', 0);
-        $item = $this->aftersalesService->getDetail($id);
+        $item = $this->aftersalesService->getDetail($id, request()->userId);
         return $this->success($item);
     }
 
@@ -186,7 +186,7 @@ class Aftersales extends IndexBaseController
     public function detailLog(): Response
     {
         $id = $this->request->all('id/d', 0);
-        $item = $this->aftersalesService->getDetailLog($id);
+        $item = $this->aftersalesService->getDetailLog($id, request()->userId);
         return $this->success($item);
     }
 

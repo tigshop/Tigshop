@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'topthink/think',
-        'pretty_version' => 'dev-master',
-        'version' => 'dev-master',
-        'reference' => 'd67b995a77de18c6914864c39cae76abee824f55',
+        'pretty_version' => 'dev-00086fb51052c31cb102f5fccd97269aec31c872',
+        'version' => 'dev-00086fb51052c31cb102f5fccd97269aec31c872',
+        'reference' => '00086fb51052c31cb102f5fccd97269aec31c872',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -1981,9 +1981,9 @@
             'dev_requirement' => false,
         ),
         'topthink/think' => array(
-            'pretty_version' => 'dev-master',
-            'version' => 'dev-master',
-            'reference' => 'd67b995a77de18c6914864c39cae76abee824f55',
+            'pretty_version' => 'dev-00086fb51052c31cb102f5fccd97269aec31c872',
+            'version' => 'dev-00086fb51052c31cb102f5fccd97269aec31c872',
+            'reference' => '00086fb51052c31cb102f5fccd97269aec31c872',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

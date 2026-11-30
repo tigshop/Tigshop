@@ -191,14 +191,32 @@ class UserAddressService extends BaseService
      * 删除收货地址
      *
      * @param int $id
+     * @param int $user_id 用户ID，用于权限校验（前台必传且>0，后台管理员传-1跳过校验）
      * @return bool
      */
-    public function deleteUserAddress(int $id): bool
+    public function deleteUserAddress(int $id, int $user_id = 0): bool
     {
         if (!$id) {
             throw new ApiException(/** LANG */ Util::lang('#id错误'));
         }
-        $result = UserAddress::destroy($id);
+
+        // user_id = -1 表示后台管理员删除，跳过用户校验
+        if ($user_id === -1) {
+            $result = UserAddress::destroy($id);
+            return $result !== false;
+        }
+
+        // user_id = 0 或无效值，拒绝操作（防止未登录用户越权）
+        if ($user_id <= 0) {
+            throw new ApiException(/** LANG */ Util::lang('请先登录'));
+        }
+
+        // 权限校验：验证地址是否属于当前用户
+        $address = UserAddress::where('address_id', $id)->where('user_id', $user_id)->find();
+        if (!$address) {
+            throw new ApiException(/** LANG */ Util::lang('收货地址不存在或无权限删除'));
+        }
+        $result = $address->delete();
 
         return $result !== false;
     }

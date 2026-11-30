@@ -89,12 +89,18 @@ class CartService extends BaseService
             throw new ApiException(/** LANG */ \utils\Util::lang('该商品已下架！'));
         }
 
-        $number_arr = array_column($sku_item, 'num');
-        $check_number = array_filter($number_arr, function ($num) {
-            return $num <= 0;
-        });
-        if (!empty($check_number)) {
-            throw new ApiException(/** LANG */ \utils\Util::lang('商品数量错误！'));
+        // 强校验：sku_item.num 必须为正整数（拒绝小数、0、负数、科学计数法等）
+        foreach ($sku_item as $item) {
+            $num = $item['num'] ?? null;
+            $valid = false;
+            if (is_int($num) && $num >= 1) {
+                $valid = true;
+            } elseif (is_string($num) && preg_match('/^[1-9]\d*$/', $num)) {
+                $valid = true;
+            }
+            if (!$valid) {
+                throw new ApiException(/** LANG */ \utils\Util::lang('商品数量错误！'));
+            }
         }
 
         if ($type == Cart::TYPE_CARD) {
@@ -321,6 +327,20 @@ class CartService extends BaseService
             ->order('update_time', 'desc')
             ->select();
 
+        // 兜底：清理异常数量（防止历史脏数据 quantity<=0 参与金额计算导致 0 元购）
+        $bad_cart_ids = [];
+        foreach ($cart_list as $row) {
+            if ((int)$row['quantity'] <= 0 && !empty($row['cart_id'])) {
+                $bad_cart_ids[] = (int)$row['cart_id'];
+            }
+        }
+        if (!empty($bad_cart_ids)) {
+            Cart::where('user_id', request()->userId)->whereIn('cart_id', $bad_cart_ids)->delete();
+            $cart_list = $cart_list->filter(function ($row) {
+                return (int)$row['quantity'] > 0;
+            })->values();
+        }
+
         if (php_sapi_name() != 'cli' && !empty(request()->header('X-Locale-Code'))) {
             if (!empty($cart_list['sku'])) {
                 foreach ($cart_list['sku'] as $key => $value) {
@@ -429,18 +449,40 @@ class CartService extends BaseService
      */
     public function updateCartItem(int $cart_id, array $arr)
     {
+        if ($cart_id <= 0) {
+            throw new ApiException(/** LANG */ \utils\Util::lang('购物车不存在此商品'));
+        }
+        if (!array_key_exists('quantity', $arr)) {
+            throw new ApiException(/** LANG */ \utils\Util::lang('商品数量错误！'));
+        }
+
+        $rawQty = $arr['quantity'];
+        $qty = null;
+        if (is_int($rawQty)) {
+            $qty = $rawQty;
+        } elseif (is_string($rawQty) && preg_match('/^[1-9]\d*$/', $rawQty)) {
+            $qty = (int)$rawQty;
+        } else {
+            // 拒绝小数、0、负数、科学计数法等
+            throw new ApiException(/** LANG */ \utils\Util::lang('商品数量错误！'));
+        }
+
+        if ($qty < 1) {
+            throw new ApiException(/** LANG */ \utils\Util::lang('商品数量错误！'));
+        }
+
         $data = [
-            'quantity' => intval($arr['quantity']),
+            'quantity' => $qty,
         ];
         $cart = Cart::where('user_id', request()->userId)->find($cart_id);
         if ($cart) {
             //检测商品库存是否充足
             $stock = app(ProductStockService::class)->getProductStock($cart->product_id, $cart->sku_id);
-            if ($stock < intval($arr['quantity'])) {
+            if ($stock < $qty) {
                 throw new ApiException(/** LANG */ \utils\Util::lang('库存不足！'));
             }
             //检测是否超过商品购买限制
-            $changeQuantity = intval($arr['quantity']) - $cart->quantity;
+            $changeQuantity = $qty - (int)$cart->quantity;
             $this->checkProductLimitNumber($cart->product_id, request()->userId, $changeQuantity, $cart_id);
 
             $cart->save($data);

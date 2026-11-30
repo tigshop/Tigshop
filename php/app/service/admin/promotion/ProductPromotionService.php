@@ -125,7 +125,7 @@ class ProductPromotionService extends BaseService
                 $query->where(function ($query) use ($range_data) {
                     $conditions = [];
                     foreach ($range_data as $value) {
-                        $conditions[] = "JSON_CONTAINS(range_data, JSON_ARRAY($value))";
+                        $conditions[] = "JSON_CONTAINS(range_data, JSON_ARRAY(" . intval($value) . "))";
                     }
                     $query->whereRaw(implode(' OR ', $conditions));
                 });

@@ -145,8 +145,13 @@ class Address extends IndexBaseController
      */
     public function del(): Response
     {
+        // 检查用户是否登录
+        $userId = request()->userId;
+        if (empty($userId) || $userId <= 0) {
+            return $this->error(Util::lang('请先登录'), 401);
+        }
         $id = $this->request->all('id/d', 0);
-        $result = app(UserAddressService::class)->deleteUserAddress($id);
+        $result = app(UserAddressService::class)->deleteUserAddress($id, $userId);
         return $result ? $this->success() : $this->error(/** LANG */ Util::lang('删除失败'));
     }
 

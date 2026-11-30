@@ -26,6 +26,8 @@ class Image
 
     protected $image_ext = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'tif'];
     protected $video_ext = ['mp4'];
+    // 任何上传都不允许的脚本类后缀
+    protected $deny_ext = ['php', 'phtml', 'phar', 'pht', 'php3', 'php4', 'php5', 'php7', 'php8', 'htaccess', 'ini', 'jsp', 'asp', 'aspx', 'sh'];
 
     public function __construct(UploadedFile|string $image = '', $nodePathName = 'upload', $rootPathName = 'img')
     {
@@ -58,10 +60,14 @@ class Image
             if (!empty($this->limit_ext) && !in_array($extension, $this->limit_ext)) {
                 throw new ApiException('上传文件类型错误');
             }
+            if (in_array(strtolower($extension), $this->deny_ext, true)) {
+                throw new ApiException('上传文件类型错误');
+            }
             $this->orgName = pathinfo($image->getOriginalName(), PATHINFO_FILENAME);
             $this->storageClass->setOrgPath($image->getRealPath());
         } // 如果传入的是图片地址
         elseif (is_string($image)) {
+            self::assertSafeRemoteUrl($image);
             $extension = pathinfo($image, PATHINFO_EXTENSION);
             if (!in_array($extension, $this->limit_ext) && !empty($image)) {
                 throw new ApiException('上传文件类型错误');
@@ -97,6 +103,23 @@ class Image
      * @return string
      * @throws Exception
      */
+    /**
+     * 远程图片地址只允许 http/https 协议，拦截 php://、phar://、gopher:// 等；本地文件路径不受影响
+     * @param string $image
+     * @return void
+     * @throws ApiException
+     */
+    public static function assertSafeRemoteUrl(string $image): void
+    {
+        if (!str_contains($image, '://')) {
+            return;
+        }
+        $scheme = strtolower((string)parse_url($image, PHP_URL_SCHEME));
+        if (!in_array($scheme, ['http', 'https'], true)) {
+            throw new ApiException('图片地址不合法');
+        }
+    }
+
     public function save(): string
     {
         return $this->storageClass->save();

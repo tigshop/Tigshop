@@ -376,14 +376,18 @@ class AuthorityService extends BaseService
                 // 过滤 child_auth（按钮权限）
                 if (!empty($node['child_auth']) && is_array($node['child_auth'])) {
                     $node['child_auth'] = array_values(array_filter($node['child_auth'], function ($childAuth) use ($auth_list) {
-                        return in_array($childAuth, $auth_list);
+                        $sn = is_array($childAuth)
+                            ? ($childAuth['authSn'] ?? $childAuth['auth_sn'] ?? '')
+                            : $childAuth;
+                        return is_string($sn) && $sn !== '' && in_array($sn, $auth_list, true);
                     }));
                 }
 
                 $result[] = $node;
             } else if (!empty($node['children'])) {
-                // 如果当前节点不在 auth_list 中，但子节点存在，则保留子节点
-                $result = array_merge($result, $node['children']);
+                // 保留已授权子菜单所需的父级目录，仅用于展示，不授予父级操作权限。
+                $node['child_auth'] = [];
+                $result[] = $node;
             }
         }
 

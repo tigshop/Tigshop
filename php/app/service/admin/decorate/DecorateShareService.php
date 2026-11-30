@@ -68,7 +68,7 @@ class DecorateShareService extends BaseService
         if (!isset($params['token']) || empty($params['token'])) {
             throw new ApiException('链接中参数缺少token字段!');
         }
-        $res = Http::get($urlInfo['base_url'], $urlInfo['query_params']);
+        $res = Http::get($urlInfo['base_url'], $urlInfo['query_params'], $this->safeCurlOptions($urlInfo['base_url']));
         if(!is_json($res)) {
             throw new ApiException('返回结果有误！');
         }
@@ -157,6 +157,39 @@ class DecorateShareService extends BaseService
         return [
             'base_url' => $base_url,
             'query_params' => $params_array
+        ];
+    }
+
+    /**
+     * 防 SSRF：只允许 http/https 访问公网地址，禁止跳转，并固定 DNS 解析结果
+     * @param string $url
+     * @return array curl 选项
+     * @throws ApiException
+     */
+    public function safeCurlOptions(string $url): array
+    {
+        $parsed = parse_url($url);
+        $scheme = strtolower($parsed['scheme'] ?? '');
+        $host = $parsed['host'] ?? '';
+        if (!in_array($scheme, ['http', 'https'], true) || $host === '') {
+            throw new ApiException(Util::lang('无效的链接!'));
+        }
+        $port = $parsed['port'] ?? ($scheme === 'https' ? 443 : 80);
+        $host = trim($host, '[]');
+        $ips = filter_var($host, FILTER_VALIDATE_IP) ? [$host] : (gethostbynamel($host) ?: []);
+        if (empty($ips)) {
+            throw new ApiException(Util::lang('无效的链接!'));
+        }
+        foreach ($ips as $ip) {
+            if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_GLOBAL_RANGE)) {
+                throw new ApiException(Util::lang('无效的链接!'));
+            }
+        }
+        $resolve = filter_var($host, FILTER_VALIDATE_IP) ? [] : [CURLOPT_RESOLVE => [$host . ':' . $port . ':' . $ips[0]]];
+        return $resolve + [
+            CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+            CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+            CURLOPT_FOLLOWLOCATION => false,
         ];
     }
 

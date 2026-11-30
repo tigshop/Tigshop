@@ -76,7 +76,7 @@ class Login extends IndexBaseController
     {
         //校验csrf
         $csrfToken = request()->header('X-CSRF-Token','');
-        if ($csrfToken && !Cache::get($csrfToken)) {
+        if ($csrfToken && (!preg_match('/^[0-9a-f]{32}$/', $csrfToken) || !Cache::get($csrfToken))) {
             return $this->error(Util::lang('页面已过期，请刷新后重试！'));
         }
         $login_type = $this->request->all('login_type', 'password');
@@ -374,14 +374,20 @@ class Login extends IndexBaseController
      */
     public function getWechatMessage(): Response
     {
-        $message = app(WechatOAuthService::class)->setPlatformType('wechat')->getApplication()->getServer()->getRequestMessage();
+        $oauthService = app(WechatOAuthService::class);
+        if (!$oauthService->checkServerSignature($this->request->get())) {
+            exit('');
+        }
+        $message = $oauthService->setPlatformType('wechat')->getApplication()->getServer()->getRequestMessage();
         if (isset($message['Event'])) {
             //检测用户是否登录
             $openid = $message['FromUserName'] ?? '';
             $ticket = $message['Ticket'] ?? '';
             if (in_array($message['Event'], ['subscribe', 'SCAN'])) {
-                if (!empty($ticket) && !empty($openid))
-                    Cache::set($ticket, $openid);
+                // 只处理本系统生成的登录二维码
+                $ticketKey = WechatOAuthService::LOGIN_TICKET_PREFIX . $ticket;
+                if (!empty($ticket) && !empty($openid) && Cache::has($ticketKey))
+                    Cache::set($ticketKey, $openid, 300);
             }
         }
         exit('');
@@ -404,7 +410,7 @@ class Login extends IndexBaseController
                 'message' => Util::lang('未登录')
             ]);
         }
-        $openid = Cache::get($key);
+        $openid = is_string($key) ? Cache::get(WechatOAuthService::LOGIN_TICKET_PREFIX . $key) : '';
         if (empty($openid)) {
             return $this->success([
                 'type' => 0,

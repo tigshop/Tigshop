@@ -79,7 +79,8 @@
     "scripts": {
         "post-autoload-dump": [
             "@php think service:discover",
-            "@php think vendor:publish"
+            "@php think vendor:publish",
+            "@php tool/fix_alipaysdk_case_conflict.php"
         ]
     }
 }

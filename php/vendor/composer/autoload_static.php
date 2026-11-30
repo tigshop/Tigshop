@@ -39,12 +39,12 @@ class ComposerStaticInitdd6311d0edda2264a3010f701c8ae71d
     );
 
     public static $prefixLengthsPsr4 = array (
-        'v' => 
+        'v' =>
         array (
             'voku\\helper\\' => 12,
             'voku\\' => 5,
         ),
-        't' => 
+        't' =>
         array (
             'think\\swoole\\' => 13,
             'think\\captcha\\' => 14,
@@ -53,34 +53,34 @@ class ComposerStaticInitdd6311d0edda2264a3010f701c8ae71d
             'think\\' => 6,
             'thans\\jwt\\' => 10,
         ),
-        'c' => 
+        'c' =>
         array (
             'clagiordano\\weblibs\\configmanager\\' => 34,
             'chillerlan\\Settings\\' => 20,
             'chillerlan\\QRCode\\' => 18,
         ),
-        'a' => 
+        'a' =>
         array (
             'app\\' => 4,
             'apimatic\\jsonmapper\\' => 20,
         ),
-        'Z' => 
+        'Z' =>
         array (
             'ZipStream\\' => 10,
         ),
-        'V' => 
+        'V' =>
         array (
             'Volc\\' => 5,
         ),
-        'U' => 
+        'U' =>
         array (
             'Unirest\\' => 8,
         ),
-        'T' => 
+        'T' =>
         array (
             'Test\\' => 5,
         ),
-        'S' => 
+        'S' =>
         array (
             'Symfony\\Polyfill\\Php83\\' => 23,
             'Symfony\\Polyfill\\Php81\\' => 23,
@@ -106,11 +106,11 @@ class ComposerStaticInitdd6311d0edda2264a3010f701c8ae71d
             'Smf\\ConnectionPool\\' => 19,
             'STS\\Backoff\\' => 12,
         ),
-        'Q' => 
+        'Q' =>
         array (
             'Qcloud\\Cos\\' => 11,
         ),
-        'P' => 
+        'P' =>
         array (
             'Psr\\SimpleCache\\' => 16,
             'Psr\\Log\\' => 8,
@@ -123,38 +123,38 @@ class ComposerStaticInitdd6311d0edda2264a3010f701c8ae71d
             'PaypalServerSdkLib\\' => 19,
             'PHPMailer\\PHPMailer\\' => 20,
         ),
-        'O' => 
+        'O' =>
         array (
             'Overtrue\\Socialite\\' => 19,
             'OneSm\\' => 6,
             'OSS\\' => 4,
         ),
-        'N' => 
+        'N' =>
         array (
             'Nyholm\\Psr7\\' => 12,
             'Nyholm\\Psr7Server\\' => 18,
         ),
-        'M' => 
+        'M' =>
         array (
             'Monolog\\' => 8,
             'Matrix\\' => 7,
         ),
-        'L' => 
+        'L' =>
         array (
             'League\\MimeTypeDetection\\' => 25,
             'League\\Flysystem\\' => 17,
             'Lcobucci\\JWT\\' => 13,
             'Lcobucci\\Clock\\' => 15,
         ),
-        'J' => 
+        'J' =>
         array (
             'JmesPath\\' => 9,
         ),
-        'I' => 
+        'I' =>
         array (
             'Intervention\\Image\\' => 19,
         ),
-        'G' => 
+        'G' =>
         array (
             'GuzzleHttp\\UriTemplate\\' => 23,
             'GuzzleHttp\\Psr7\\' => 16,
@@ -169,23 +169,23 @@ class ComposerStaticInitdd6311d0edda2264a3010f701c8ae71d
             'Google\\Auth\\' => 12,
             'GPBMetadata\\Google\\Protobuf\\' => 28,
         ),
-        'F' => 
+        'F' =>
         array (
             'Fukuball\\Jieba\\' => 15,
             'Firebase\\JWT\\' => 13,
             'Fastknife\\' => 10,
         ),
-        'E' => 
+        'E' =>
         array (
             'Ergebnis\\Classy\\' => 16,
             'EasyWeChat\\' => 11,
         ),
-        'D' => 
+        'D' =>
         array (
             'Darabonba\\OpenApi\\' => 18,
             'Darabonba\\GatewaySpi\\' => 21,
         ),
-        'C' => 
+        'C' =>
         array (
             'Core\\' => 5,
             'CoreInterfaces\\' => 15,
@@ -193,7 +193,7 @@ class ComposerStaticInitdd6311d0edda2264a3010f701c8ae71d
             'Carbon\\Doctrine\\' => 16,
             'Carbon\\' => 7,
         ),
-        'A' => 
+        'A' =>
         array (
             'Alipay\\OpenAPISDK\\' => 18,
             'Alipay\\EasySDK\\' => 15,
@@ -212,32 +212,32 @@ class ComposerStaticInitdd6311d0edda2264a3010f701c8ae71d
     );
 
     public static $prefixDirsPsr4 = array (
-        'voku\\helper\\' => 
+        'voku\\helper\\' =>
         array (
             0 => __DIR__ . '/..' . '/voku/anti-xss/src/voku/helper',
         ),
-        'voku\\' => 
+        'voku\\' =>
         array (
             0 => __DIR__ . '/..' . '/voku/portable-utf8/src/voku',
             1 => __DIR__ . '/..' . '/voku/portable-ascii/src/voku',
         ),
-        'think\\swoole\\' => 
+        'think\\swoole\\' =>
         array (
             0 => __DIR__ . '/..' . '/topthink/think-swoole/src',
         ),
-        'think\\captcha\\' => 
+        'think\\captcha\\' =>
         array (
             0 => __DIR__ . '/..' . '/topthink/think-captcha/src',
         ),
-        'think\\app\\' => 
+        'think\\app\\' =>
         array (
             0 => __DIR__ . '/..' . '/topthink/think-multi-app/src',
         ),
-        'think\\annotation\\' => 
+        'think\\annotation\\' =>
         array (
             0 => __DIR__ . '/..' . '/topthink/think-annotation/src',
         ),
-        'think\\' => 
+        'think\\' =>
         array (
             0 => __DIR__ . '/..' . '/topthink/think-queue/src',
             1 => __DIR__ . '/..' . '/topthink/think-filesystem/src',
@@ -245,396 +245,396 @@ class ComposerStaticInitdd6311d0edda2264a3010f701c8ae71d
             3 => __DIR__ . '/..' . '/topthink/think-orm/src',
             4 => __DIR__ . '/..' . '/topthink/think-helper/src',
         ),
-        'thans\\jwt\\' => 
+        'thans\\jwt\\' =>
         array (
             0 => __DIR__ . '/..' . '/thans/tp-jwt-auth/src',
         ),
-        'clagiordano\\weblibs\\configmanager\\' => 
+        'clagiordano\\weblibs\\configmanager\\' =>
         array (
             0 => __DIR__ . '/..' . '/clagiordano/weblibs-configmanager/src',
         ),
-        'chillerlan\\Settings\\' => 
+        'chillerlan\\Settings\\' =>
         array (
             0 => __DIR__ . '/..' . '/chillerlan/php-settings-container/src',
         ),
-        'chillerlan\\QRCode\\' => 
+        'chillerlan\\QRCode\\' =>
         array (
             0 => __DIR__ . '/..' . '/chillerlan/php-qrcode/src',
         ),
-        'app\\' => 
+        'app\\' =>
         array (
             0 => __DIR__ . '/../..' . '/app',
         ),
-        'apimatic\\jsonmapper\\' => 
+        'apimatic\\jsonmapper\\' =>
         array (
             0 => __DIR__ . '/..' . '/apimatic/jsonmapper/src',
         ),
-        'ZipStream\\' => 
+        'ZipStream\\' =>
         array (
             0 => __DIR__ . '/..' . '/maennchen/zipstream-php/src',
         ),
-        'Volc\\' => 
+        'Volc\\' =>
         array (
             0 => __DIR__ . '/..' . '/volcengine/volc-sdk-php/src',
         ),
-        'Unirest\\' => 
+        'Unirest\\' =>
         array (
             0 => __DIR__ . '/..' . '/apimatic/unirest-php/src',
         ),
-        'Test\\' => 
+        'Test\\' =>
         array (
             0 => __DIR__ . '/..' . '/volcengine/volc-sdk-php/tests',
         ),
-        'Symfony\\Polyfill\\Php83\\' => 
+        'Symfony\\Polyfill\\Php83\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php83',
         ),
-        'Symfony\\Polyfill\\Php81\\' => 
+        'Symfony\\Polyfill\\Php81\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php81',
         ),
-        'Symfony\\Polyfill\\Php80\\' => 
+        'Symfony\\Polyfill\\Php80\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php80',
         ),
-        'Symfony\\Polyfill\\Mbstring\\' => 
+        'Symfony\\Polyfill\\Mbstring\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-mbstring',
         ),
-        'Symfony\\Polyfill\\Intl\\Normalizer\\' => 
+        'Symfony\\Polyfill\\Intl\\Normalizer\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer',
         ),
-        'Symfony\\Polyfill\\Intl\\Idn\\' => 
+        'Symfony\\Polyfill\\Intl\\Idn\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-idn',
         ),
-        'Symfony\\Polyfill\\Intl\\Grapheme\\' => 
+        'Symfony\\Polyfill\\Intl\\Grapheme\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-grapheme',
         ),
-        'Symfony\\Polyfill\\Iconv\\' => 
+        'Symfony\\Polyfill\\Iconv\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-iconv',
         ),
-        'Symfony\\Contracts\\Translation\\' => 
+        'Symfony\\Contracts\\Translation\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/translation-contracts',
         ),
-        'Symfony\\Contracts\\Service\\' => 
+        'Symfony\\Contracts\\Service\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/service-contracts',
         ),
-        'Symfony\\Contracts\\HttpClient\\' => 
+        'Symfony\\Contracts\\HttpClient\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/http-client-contracts',
         ),
-        'Symfony\\Contracts\\Cache\\' => 
+        'Symfony\\Contracts\\Cache\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/cache-contracts',
         ),
-        'Symfony\\Component\\VarExporter\\' => 
+        'Symfony\\Component\\VarExporter\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/var-exporter',
         ),
-        'Symfony\\Component\\Translation\\' => 
+        'Symfony\\Component\\Translation\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/translation',
         ),
-        'Symfony\\Component\\Process\\' => 
+        'Symfony\\Component\\Process\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/process',
         ),
-        'Symfony\\Component\\Mime\\' => 
+        'Symfony\\Component\\Mime\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/mime',
         ),
-        'Symfony\\Component\\HttpFoundation\\' => 
+        'Symfony\\Component\\HttpFoundation\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/http-foundation',
         ),
-        'Symfony\\Component\\HttpClient\\' => 
+        'Symfony\\Component\\HttpClient\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/http-client',
         ),
-        'Symfony\\Component\\Finder\\' => 
+        'Symfony\\Component\\Finder\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/finder',
         ),
-        'Symfony\\Component\\Cache\\' => 
+        'Symfony\\Component\\Cache\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/cache',
         ),
-        'Symfony\\Bridge\\PsrHttpMessage\\' => 
+        'Symfony\\Bridge\\PsrHttpMessage\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/psr-http-message-bridge',
         ),
-        'Smf\\ConnectionPool\\' => 
+        'Smf\\ConnectionPool\\' =>
         array (
             0 => __DIR__ . '/..' . '/open-smf/connection-pool/src',
         ),
-        'STS\\Backoff\\' => 
+        'STS\\Backoff\\' =>
         array (
             0 => __DIR__ . '/..' . '/stechstudio/backoff/src',
         ),
-        'Qcloud\\Cos\\' => 
+        'Qcloud\\Cos\\' =>
         array (
             0 => __DIR__ . '/..' . '/qcloud/cos-sdk-v5/src',
         ),
-        'Psr\\SimpleCache\\' => 
+        'Psr\\SimpleCache\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/simple-cache/src',
         ),
-        'Psr\\Log\\' => 
+        'Psr\\Log\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/log/src',
         ),
-        'Psr\\Http\\Message\\' => 
+        'Psr\\Http\\Message\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-factory/src',
             1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
-        'Psr\\Http\\Client\\' => 
+        'Psr\\Http\\Client\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-client/src',
         ),
-        'Psr\\Container\\' => 
+        'Psr\\Container\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
         ),
-        'Psr\\Clock\\' => 
+        'Psr\\Clock\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/clock/src',
         ),
-        'Psr\\Cache\\' => 
+        'Psr\\Cache\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/cache/src',
         ),
-        'PhpOffice\\PhpSpreadsheet\\' => 
+        'PhpOffice\\PhpSpreadsheet\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpoffice/phpspreadsheet/src/PhpSpreadsheet',
         ),
-        'PaypalServerSdkLib\\' => 
+        'PaypalServerSdkLib\\' =>
         array (
             0 => __DIR__ . '/..' . '/paypal/paypal-server-sdk/src',
         ),
-        'PHPMailer\\PHPMailer\\' => 
+        'PHPMailer\\PHPMailer\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpmailer/phpmailer/src',
         ),
-        'Overtrue\\Socialite\\' => 
+        'Overtrue\\Socialite\\' =>
         array (
             0 => __DIR__ . '/..' . '/overtrue/socialite/src',
         ),
-        'OneSm\\' => 
+        'OneSm\\' =>
         array (
             0 => __DIR__ . '/..' . '/lizhichao/one-sm/src',
         ),
-        'OSS\\' => 
+        'OSS\\' =>
         array (
             0 => __DIR__ . '/..' . '/aliyuncs/oss-sdk-php/src/OSS',
         ),
-        'Nyholm\\Psr7\\' => 
+        'Nyholm\\Psr7\\' =>
         array (
             0 => __DIR__ . '/..' . '/nyholm/psr7/src',
         ),
-        'Nyholm\\Psr7Server\\' => 
+        'Nyholm\\Psr7Server\\' =>
         array (
             0 => __DIR__ . '/..' . '/nyholm/psr7-server/src',
         ),
-        'Monolog\\' => 
+        'Monolog\\' =>
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
         ),
-        'Matrix\\' => 
+        'Matrix\\' =>
         array (
             0 => __DIR__ . '/..' . '/markbaker/matrix/classes/src',
         ),
-        'League\\MimeTypeDetection\\' => 
+        'League\\MimeTypeDetection\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/mime-type-detection/src',
         ),
-        'League\\Flysystem\\' => 
+        'League\\Flysystem\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/flysystem/src',
         ),
-        'Lcobucci\\JWT\\' => 
+        'Lcobucci\\JWT\\' =>
         array (
             0 => __DIR__ . '/..' . '/lcobucci/jwt/src',
         ),
-        'Lcobucci\\Clock\\' => 
+        'Lcobucci\\Clock\\' =>
         array (
             0 => __DIR__ . '/..' . '/lcobucci/clock/src',
         ),
-        'JmesPath\\' => 
+        'JmesPath\\' =>
         array (
             0 => __DIR__ . '/..' . '/mtdowling/jmespath.php/src',
         ),
-        'Intervention\\Image\\' => 
+        'Intervention\\Image\\' =>
         array (
             0 => __DIR__ . '/..' . '/intervention/image/src/Intervention/Image',
         ),
-        'GuzzleHttp\\UriTemplate\\' => 
+        'GuzzleHttp\\UriTemplate\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/uri-template/src',
         ),
-        'GuzzleHttp\\Psr7\\' => 
+        'GuzzleHttp\\Psr7\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/psr7/src',
         ),
-        'GuzzleHttp\\Promise\\' => 
+        'GuzzleHttp\\Promise\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/promises/src',
         ),
-        'GuzzleHttp\\Command\\Guzzle\\' => 
+        'GuzzleHttp\\Command\\Guzzle\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/guzzle-services/src',
         ),
-        'GuzzleHttp\\Command\\' => 
+        'GuzzleHttp\\Command\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/command/src',
         ),
-        'GuzzleHttp\\' => 
+        'GuzzleHttp\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
         ),
-        'Grpc\\' => 
+        'Grpc\\' =>
         array (
             0 => __DIR__ . '/..' . '/grpc/grpc/src/lib',
         ),
-        'Google\\Protobuf\\' => 
+        'Google\\Protobuf\\' =>
         array (
             0 => __DIR__ . '/..' . '/google/protobuf/src/Google/Protobuf',
         ),
-        'Google\\GAX\\UnitTests\\' => 
+        'Google\\GAX\\UnitTests\\' =>
         array (
             0 => __DIR__ . '/..' . '/google/gax/tests',
         ),
-        'Google\\GAX\\' => 
+        'Google\\GAX\\' =>
         array (
             0 => __DIR__ . '/..' . '/google/gax/src',
         ),
-        'Google\\Auth\\' => 
+        'Google\\Auth\\' =>
         array (
             0 => __DIR__ . '/..' . '/google/auth/src',
         ),
-        'GPBMetadata\\Google\\Protobuf\\' => 
+        'GPBMetadata\\Google\\Protobuf\\' =>
         array (
             0 => __DIR__ . '/..' . '/google/protobuf/src/GPBMetadata/Google/Protobuf',
         ),
-        'Fukuball\\Jieba\\' => 
+        'Fukuball\\Jieba\\' =>
         array (
             0 => __DIR__ . '/..' . '/fukuball/jieba-php/src/class',
         ),
-        'Firebase\\JWT\\' => 
+        'Firebase\\JWT\\' =>
         array (
             0 => __DIR__ . '/..' . '/firebase/php-jwt/src',
         ),
-        'Fastknife\\' => 
+        'Fastknife\\' =>
         array (
             0 => __DIR__ . '/..' . '/fastknife/ajcaptcha/src',
         ),
-        'Ergebnis\\Classy\\' => 
+        'Ergebnis\\Classy\\' =>
         array (
             0 => __DIR__ . '/..' . '/ergebnis/classy/src',
         ),
-        'EasyWeChat\\' => 
+        'EasyWeChat\\' =>
         array (
             0 => __DIR__ . '/..' . '/w7corp/easywechat/src',
         ),
-        'Darabonba\\OpenApi\\' => 
+        'Darabonba\\OpenApi\\' =>
         array (
             0 => __DIR__ . '/..' . '/alibabacloud/darabonba-openapi/src',
         ),
-        'Darabonba\\GatewaySpi\\' => 
+        'Darabonba\\GatewaySpi\\' =>
         array (
             0 => __DIR__ . '/..' . '/alibabacloud/gateway-spi/src',
         ),
-        'Core\\' => 
+        'Core\\' =>
         array (
             0 => __DIR__ . '/..' . '/apimatic/core/src',
         ),
-        'CoreInterfaces\\' => 
+        'CoreInterfaces\\' =>
         array (
             0 => __DIR__ . '/..' . '/apimatic/core-interfaces/src',
         ),
-        'Complex\\' => 
+        'Complex\\' =>
         array (
             0 => __DIR__ . '/..' . '/markbaker/complex/classes/src',
         ),
-        'Carbon\\Doctrine\\' => 
+        'Carbon\\Doctrine\\' =>
         array (
             0 => __DIR__ . '/..' . '/carbonphp/carbon-doctrine-types/src/Carbon/Doctrine',
         ),
-        'Carbon\\' => 
+        'Carbon\\' =>
         array (
             0 => __DIR__ . '/..' . '/nesbot/carbon/src/Carbon',
         ),
-        'Alipay\\OpenAPISDK\\' => 
+        'Alipay\\OpenAPISDK\\' =>
         array (
             0 => __DIR__ . '/..' . '/alipaysdk/openapi/v3/src',
         ),
-        'Alipay\\EasySDK\\' => 
+        'Alipay\\EasySDK\\' =>
         array (
             0 => __DIR__ . '/..' . '/alipaysdk/easysdk/php/src',
         ),
-        'AlibabaCloud\\Tea\\XML\\' => 
+        'AlibabaCloud\\Tea\\XML\\' =>
         array (
             0 => __DIR__ . '/..' . '/alibabacloud/tea-xml/src',
         ),
-        'AlibabaCloud\\Tea\\Utils\\' => 
+        'AlibabaCloud\\Tea\\Utils\\' =>
         array (
             0 => __DIR__ . '/..' . '/alibabacloud/tea-utils/src',
         ),
-        'AlibabaCloud\\Tea\\FileForm\\' => 
+        'AlibabaCloud\\Tea\\FileForm\\' =>
         array (
             0 => __DIR__ . '/..' . '/alibabacloud/tea-fileform/src',
         ),
-        'AlibabaCloud\\Tea\\' => 
+        'AlibabaCloud\\Tea\\' =>
         array (
             0 => __DIR__ . '/..' . '/alibabacloud/tea/src',
         ),
-        'AlibabaCloud\\SDK\\Dysmsapi\\V20170525\\' => 
+        'AlibabaCloud\\SDK\\Dysmsapi\\V20170525\\' =>
         array (
             0 => __DIR__ . '/..' . '/alibabacloud/dysmsapi-20170525/src',
         ),
-        'AlibabaCloud\\OpenApiUtil\\' => 
+        'AlibabaCloud\\OpenApiUtil\\' =>
         array (
             0 => __DIR__ . '/..' . '/alibabacloud/openapi-util/src',
         ),
-        'AlibabaCloud\\Endpoint\\' => 
+        'AlibabaCloud\\Endpoint\\' =>
         array (
             0 => __DIR__ . '/..' . '/alibabacloud/endpoint-util/src',
         ),
-        'AlibabaCloud\\Credentials\\' => 
+        'AlibabaCloud\\Credentials\\' =>
         array (
             0 => __DIR__ . '/..' . '/alibabacloud/credentials/src',
         ),
-        'AlibabaCloud\\Client\\' => 
+        'AlibabaCloud\\Client\\' =>
         array (
             0 => __DIR__ . '/..' . '/alibabacloud/client/src',
         ),
-        'AlibabaCloud\\' => 
+        'AlibabaCloud\\' =>
         array (
             0 => __DIR__ . '/..' . '/alibabacloud/sdk/src',
         ),
-        'Adbar\\' => 
+        'Adbar\\' =>
         array (
             0 => __DIR__ . '/..' . '/adbario/php-dot-notation/src',
         ),
     );
 
     public static $prefixesPsr0 = array (
-        'R' => 
+        'R' =>
         array (
-            'Rs\\Json' => 
+            'Rs\\Json' =>
             array (
                 0 => __DIR__ . '/..' . '/php-jsonpointer/php-jsonpointer/src',
             ),
         ),
-        'D' => 
+        'D' =>
         array (
-            'DrSlump' => 
+            'DrSlump' =>
             array (
                 0 => __DIR__ . '/..' . '/stanley-cheung/protobuf-php/library',
             ),

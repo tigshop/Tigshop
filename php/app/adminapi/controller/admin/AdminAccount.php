@@ -143,7 +143,7 @@ class AdminAccount extends AdminBaseController
             'pwd_confirm' => '',
         ], 'post');
 
-        if ($filter['id'] <= 0) {
+        if ($filter['admin_id'] <= 0) {
             return $this->error('无效的ID');
         }
 

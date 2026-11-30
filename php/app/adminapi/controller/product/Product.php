@@ -32,6 +32,7 @@ use Monolog\Handler\IFTTTHandler;
 use think\App;
 use utils\Config;
 use utils\Time;
+use utils\Util;
 
 /**
  * 商品管理控制器
@@ -86,9 +87,22 @@ class Product extends AdminBaseController
             $filter['suppliers_id'] = request()->suppliersId;
         }
 
-        if(isset($filter['ids']) && !empty($filter['ids'])) {
-            $raw = !is_array($filter['ids']) ? $filter['ids'] : implode(',', $filter['ids']);
-            $filter['sort_field_raw'] = "field(product_id," . $raw . ")";
+        if (isset($filter['ids']) && $filter['ids'] !== null && $filter['ids'] !== '') {
+            $idsInput = $filter['ids'];
+
+            // 1) 严格校验（不符合就直接拒绝）
+            if (is_string($idsInput) && !Util::isStrictIdCsv($idsInput)) {
+                return $this->error(Util::lang('参数ids非法'));
+            }
+            if (is_array($idsInput) && !Util::isStrictIdArray($idsInput)) {
+                return $this->error(Util::lang('参数ids非法'));
+            }
+
+            // 2) 清洗后再拼接（只会产生纯数字逗号串）
+            $ids = Util::sanitizeIntList($idsInput, 200);
+            if ($ids) {
+                $filter['sort_field_raw'] = 'FIELD(product_id,' . implode(',', $ids) . ')';
+            }
         }
         $filterResult = $this->productService->getFilterResult($filter);
         $total = $this->productService->getFilterCount($filter);

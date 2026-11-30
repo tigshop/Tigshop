@@ -96,6 +96,12 @@ class Cart extends IndexBaseController
     {
         $cart_id = $this->request->all('cart_id/d', 0);
         $data = $this->request->all('data/a', []);
+        if ($cart_id <= 0) {
+            return $this->error(Util::lang('参数错误'));
+        }
+        if (!is_array($data) || !array_key_exists('quantity', $data)) {
+            return $this->error(Util::lang('商品数量错误！'));
+        }
         try {
             app(CartService::class)->updateCartItem($cart_id, $data);
         } catch (\Exception $exception) {

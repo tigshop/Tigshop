@@ -301,7 +301,7 @@ Route::group('product', function () {
         ]);
         // 批量修改商品
         Route::post('productBatchEdit', 'productBatchEdit')->append([
-            "authorityCheckSubPermissionName" => 'productBatchEditManage'
+            "authorityCheckSubPermissionName" => 'productBatchEditUpdateManage'
         ]);
         // 下载模版文件
         Route::get('downloadTemplate', 'downloadTemplate');

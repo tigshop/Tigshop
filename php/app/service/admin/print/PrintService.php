@@ -19,6 +19,7 @@ use app\service\common\BaseService;
 use exceptions\ApiException;
 use utils\PrintTemplateConstant;
 use utils\TigQueue;
+use utils\Util;
 
 /**
  * 打印机服务类
@@ -172,7 +173,7 @@ class PrintService extends BaseService
      * @param array $data
      * @return bool
      */
-    public function update(int $id, array $data)
+    public function update(int $id, array $data, int $shopId)
     {
 
         if (!$id) {
@@ -184,10 +185,8 @@ class PrintService extends BaseService
         }
 
         try {
-            $print = $this->printerModel::find($id);
-            if (!$print) {
-                throw new ApiException('打印机不存在');
-            }
+            $print = $this->getShopPrinter($id, $shopId);
+            $data = $this->restoreMaskedSecrets($data, $print->toArray());
 
             // 判断是否需要重新注册打印机
             $needReRegister = (
@@ -250,6 +249,59 @@ class PrintService extends BaseService
 
 
     /**
+     * 获取当前店铺下的打印机，不属于当前店铺按不存在处理
+     * @param int $id
+     * @param int $shopId
+     * @return Printer
+     * @throws ApiException
+     */
+    protected function getShopPrinter(int $id, int $shopId): Printer
+    {
+        $print = $this->printerModel::where('print_id', $id)->where('shop_id', $shopId)->find();
+        if (!$print) {
+            throw new ApiException('打印机不存在');
+        }
+        return $print;
+    }
+
+    /**
+     * 打印机详情中需脱敏显示的字段
+     */
+    public const SECRET_FIELDS = ['print_sn', 'print_key', 'third_key'];
+
+    /**
+     * 脱敏打印机敏感字段
+     * @param array $info
+     * @return array
+     */
+    public function maskSecrets(array $info): array
+    {
+        foreach (self::SECRET_FIELDS as $field) {
+            if (!empty($info[$field])) {
+                $info[$field] = Util::maskMiddleHalf((string)$info[$field]);
+            }
+        }
+        return $info;
+    }
+
+    /**
+     * 提交值等于已存值的掩码（未修改）时还原为原值
+     * @param array $data
+     * @param array $stored
+     * @return array
+     */
+    public function restoreMaskedSecrets(array $data, array $stored): array
+    {
+        foreach (self::SECRET_FIELDS as $field) {
+            if (isset($data[$field], $stored[$field]) && (string)$stored[$field] !== ''
+                && $data[$field] === Util::maskMiddleHalf((string)$stored[$field])) {
+                $data[$field] = $stored[$field];
+            }
+        }
+        return $data;
+    }
+
+    /**
      * 获取详情
      * @param int $id
      * @param array $map
@@ -259,12 +311,12 @@ class PrintService extends BaseService
      * @throws \think\db\exception\DbException
      * @throws \think\db\exception\ModelNotFoundException
      */
-    public function detail(int $id,array $map = ['*'])
+    public function detail(int $id, int $shopId, array $map = ['*'])
     {
         if (!$id) {
             throw new ApiException('#id错误');
         }
-        $model = $this->printerModel::field($map)->find($id);
+        $model = $this->printerModel::field($map)->where('print_id', $id)->where('shop_id', $shopId)->find();
         if (is_null($model)) {
             return [];
         }
@@ -288,10 +340,7 @@ class PrintService extends BaseService
 
         try {
 
-            $print = $this->printerModel::find($id);
-            if (!$print) {
-                throw new ApiException('打印机不存在');
-            }
+            $print = $this->getShopPrinter($id, $shop_id);
 
             if (isset($data['status']) && $data['status'] == 1) {
                 $this->printerModel::where('shop_id', $shop_id)->where('status', 1)->update(['status' => 2]);
@@ -306,7 +355,7 @@ class PrintService extends BaseService
     }
 
 
-    public function del(int $id)
+    public function del(int $id, int $shopId)
     {
         if (!$id) {
             throw new ApiException(/** LANG */ '#id错误');
@@ -314,10 +363,7 @@ class PrintService extends BaseService
 
         try {
 
-            $print = $this->printerModel::find($id);
-            if (!$print) {
-                throw new ApiException('打印机不存在');
-            }
+            $print = $this->getShopPrinter($id, $shopId);
 
             $data = [
                 'delete_time' => time(),
@@ -392,8 +438,9 @@ class PrintService extends BaseService
     }
 
 
-    public function getConfigsByPrintId(int $id,array $map= ['*']):array
+    public function getConfigsByPrintId(int $id, int $shopId, array $map = ['*']): array
     {
+        $this->getShopPrinter($id, $shopId);
         $info = $this->printConfigModel::field($map)->where('print_id', $id)->find();
         if (empty($info)) {
             return [];
@@ -402,7 +449,7 @@ class PrintService extends BaseService
     }
 
 
-    public function updateConfigs(int $id, array $data): bool
+    public function updateConfigs(int $id, int $shopId, array $data): bool
     {
         if (!$id) {
             throw new ApiException(/** LANG */ '#id错误');
@@ -413,6 +460,7 @@ class PrintService extends BaseService
             if (!$print) {
                 throw new ApiException('打印机配置不存在');
             }
+            $this->getShopPrinter((int)$print['print_id'], $shopId);
             $data['template'] = json_encode($data['template'], JSON_UNESCAPED_UNICODE);
             $result = $print->save($data);
             return $result !== false;

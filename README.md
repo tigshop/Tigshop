@@ -69,7 +69,7 @@ Tigshop团队有着16年商城软件研发领域的技术积累，我们会秉�
 
 官方社区：https://www.tigshop.com/forum/ <br>
 使用文档：https://www.tigshop.com/course/tigshop/index <br>
-接口文档：https://www.tigshop.com/course/ <br>Ω
+接口文档：https://www.tigshop.com/course/ <br>
 开发文档：https://www.tigshop.com/course/tigshopkf/index <br>
 
 ### **安装教程**

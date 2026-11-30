@@ -88,7 +88,7 @@ class Printer extends AdminBaseController
         $keys = array_keys($requestData);
         validate(PrintValidate::class)->only($keys)->check($requestData);
 
-        $result = $this->printService->update($id, $requestData);
+        $result = $this->printService->update($id, $requestData, (int)request()->shopId);
         if ($result) {
             return $this->success('修改成功');
         } else {
@@ -132,10 +132,11 @@ class Printer extends AdminBaseController
             return $this->error('无效的打印机ID');
         }
         $map = ['*'];
-        $info = $this->printService->detail($id,$map);
+        $info = $this->printService->detail($id, (int)request()->shopId, $map);
         if (empty($info)) {
             return $this->error('打印机不存在');
         }
+        $info = $this->printService->maskSecrets($info);
         $info['status_text'] = $this->printService->getStatusText($info['status']);
         $info['platform_text'] = $this->printService->getPlatformText($info['platform']);
         return $this->success($info);
@@ -166,7 +167,7 @@ class Printer extends AdminBaseController
 
         $shop_id = request()->shopId;
 
-        $res = $this->printService->updateField($id, $shop_id, $data);
+        $res = $this->printService->updateField($id, (int)$shop_id, $data);
 
         if (!$res) {
             return $this->error('更新失败');
@@ -181,7 +182,7 @@ class Printer extends AdminBaseController
         if ($id <= 0) {
             return $this->error('无效的打印机ID');
         }
-        $res = $this->printService->del($id);
+        $res = $this->printService->del($id, (int)request()->shopId);
 
         if (!$res) {
             return $this->error('删除失败');

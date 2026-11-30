@@ -13,6 +13,26 @@ use utils\Util;
 
 class WechatOAuthService extends BaseService
 {
+    // 公众号扫码登录 ticket 的缓存前缀
+    const LOGIN_TICKET_PREFIX = 'wechat_login_ticket:';
+
+    /**
+     * 校验微信服务器推送的签名（明文和安全模式都会带 signature）
+     * @param array $query
+     * @return bool
+     */
+    public function checkServerSignature(array $query): bool
+    {
+        $token = (string)Config::get('wechatServerToken');
+        $signature = (string)($query['signature'] ?? '');
+        if ($token === '' || $signature === '') {
+            return false;
+        }
+        $params = [$token, (string)($query['timestamp'] ?? ''), (string)($query['nonce'] ?? '')];
+        sort($params, SORT_STRING);
+        return hash_equals(sha1(implode($params)), $signature);
+    }
+
     protected string|null $platformType = null;
 
     /**
@@ -128,7 +148,7 @@ class WechatOAuthService extends BaseService
                         ]
                     ];
                     $res = $this->getApplication()->getClient()->postJson($url, $data)->toArray();
-                    Cache::set($res['ticket'], '', 300);
+                    Cache::set(self::LOGIN_TICKET_PREFIX . $res['ticket'], '', 300);
                     return $res;
                 } catch (\Exception $exception) {
                     throw new ApiException(Util::lang($exception->getMessage()));

@@ -22,11 +22,30 @@ class AccessTokenService extends BaseService
     protected string $id;
     protected int $accessTokenExpTime = 3600 * 24 * 15; //访问令牌过期时间
     protected int $refreshTokenExpTime = 70; //刷新令牌过期时间
-    protected string $key = 'lyecs@2023'; //Key
+    protected string $key = ''; //签名密钥
     protected array|null $data = null; //Key
+
+    // .example.env 自带的公开默认值，等同于未配置
+    private const TEMPLATE_SECRET = '342b229ae8aae1f6559b98eec9d75319';
 
     public function __construct()
     {
+        $this->key = $this->resolveKey();
+    }
+
+    /**
+     * 签名密钥：优先使用 .env [JWT] SECRET；未配置或仍为模板默认值时，由本站数据库连接信息派生
+     * @return string
+     */
+    protected function resolveKey(): string
+    {
+        $secret = trim((string)config('jwt.secret'));
+        if ($secret !== '' && $secret !== self::TEMPLATE_SECRET) {
+            return $secret;
+        }
+        $db = (array)config('database.connections.' . config('database.default'));
+        $seed = implode('|', [$db['hostname'] ?? '', $db['database'] ?? '', $db['username'] ?? '', $db['password'] ?? '']);
+        return hash_hmac('sha256', 'tigshop-access-token', $seed);
     }
 
     /**
@@ -59,7 +78,7 @@ class AccessTokenService extends BaseService
     {
         $uuid = md5(uniqid(md5(microtime(true)), true));
         $arr = array(
-            "iss" => $this->key, //签发者
+            "iss" => 'tigshop', //签发者
             "aud" => '', //面象的用户
             "iat" => time(), //签发时间
             "nbf" => time(), //生效时间

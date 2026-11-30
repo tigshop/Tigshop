@@ -179,12 +179,15 @@ class FeedbackService extends BaseService
 
         $username = AdminUser::find(request()->adminUid)->username;
 
+        // XSS 过滤：对回复内容进行 HTML 转义
+        $safeContent = isset($data["content"]) ? htmlspecialchars($data["content"], ENT_QUOTES, 'UTF-8') : '';
+
         $arr_reply = [
             'user_id' => request()->adminUid,
             'username' => $username,
             'email' => $data["email"],
             "mobile" => $data["mobile"],
-            "content" => $data["content"],
+            "content" => $safeContent,
             'feedback_pics' => $data["feedback_pics"],
         ];
 
@@ -200,7 +203,7 @@ class FeedbackService extends BaseService
             // 已回复的覆盖处理
             Feedback::where("parent_id", $data["parent_id"])->save($arr_reply);
         }
-        AdminLog::add('会员留言(ID:' . $id . ')回复：' . $data['content']);
+        AdminLog::add('会员留言(ID:' . $id . ')回复：' . $safeContent);
         return true;
     }
 
@@ -262,6 +265,13 @@ class FeedbackService extends BaseService
 			$order = Order::find($data['order_id']);
 			$data['shop_id'] = $order->shop_id;
 		}
+        // XSS 过滤：对用户输入的内容进行 HTML 转义
+        if (isset($data['content'])) {
+            $data['content'] = htmlspecialchars($data['content'], ENT_QUOTES, 'UTF-8');
+        }
+        if (isset($data['title'])) {
+            $data['title'] = htmlspecialchars($data['title'], ENT_QUOTES, 'UTF-8');
+        }
         $result = Feedback::create($data);
         app(AdminMsgService::class)->createMessage([
             'msg_type' => AdminMsg::MSG_TYPE_FEEDBACK,

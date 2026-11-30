@@ -447,6 +447,59 @@ class Util
     }
 
     /**
+     * 检查字符串是否为严格的ID CSV格式（如 "1", "1,2,3", " 1, 2 ,3 "）
+     *
+     * @param string $csv CSV字符串
+     * @return bool
+     */
+    public static function isStrictIdCsv(string $csv): bool
+    {
+        return (bool)preg_match('/^\s*\d+(?:\s*,\s*\d+)*\s*$/', $csv);
+    }
+
+    /**
+     * 检查数组是否为严格的ID数组（所有元素都是正整数）
+     *
+     * @param array $arr 数组
+     * @return bool
+     */
+    public static function isStrictIdArray(array $arr): bool
+    {
+        foreach ($arr as $v) {
+            if (!is_scalar($v) || !preg_match('/^\d+$/', (string)$v)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * 清洗并返回整数列表（去重、限长、只保留正整数）
+     *
+     * @param mixed $value 输入值（字符串CSV或数组）
+     * @param int $max 最大数量限制
+     * @return array 清洗后的整数数组
+     */
+    public static function sanitizeIntList($value, int $max = 200): array
+    {
+        if (is_string($value)) {
+            $value = preg_split('/\s*,\s*/', trim($value), -1, PREG_SPLIT_NO_EMPTY);
+        } elseif (!is_array($value)) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($value as $v) {
+            $i = (int)$v;
+            if ($i > 0) $out[] = $i;
+            if (count($out) >= $max) break;
+        }
+
+        $out = array_values(array_unique($out));
+        return $out;
+    }
+
+    /**
      * 格式化金额显示，整数不显示小数点，小数按实际位数显示
      *
      * @param float|int|string $amount 金额

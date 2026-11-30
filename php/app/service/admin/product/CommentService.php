@@ -236,6 +236,10 @@ class CommentService extends BaseService
         if (!empty($data["show_pics"])) {
             $data["is_showed"] = 1;
         }
+        // XSS 过滤：对评论内容进行 HTML 转义
+        if (isset($data['content'])) {
+            $data['content'] = htmlspecialchars($data['content'], ENT_QUOTES, 'UTF-8');
+        }
         $this->commentModel->save($data);
         $result = $this->commentModel->getKey();
         AdminLog::add('新增评论晒单:' . $data['content']);
@@ -390,10 +394,12 @@ class CommentService extends BaseService
         $comment = Comment::where("parent_id", $data["comment_id"])->find();
         $comment = $comment ? $comment->toArray() : [];
         $username = AdminUser::find(request()->adminUid)->username;
+        // XSS 过滤：对回复内容进行 HTML 转义
+        $safeContent = isset($data["content"]) ? htmlspecialchars($data["content"], ENT_QUOTES, 'UTF-8') : '';
         $arr_reply = [
             "user_id" => request()->adminUid,
             'username' => $username,
-            'content' => $data["content"],
+            'content' => $safeContent,
             "add_time" => Time::now(),
         ];
         if ($comment) {
@@ -481,6 +487,10 @@ class CommentService extends BaseService
         }
         $data["username"] = $user_info->username;
         $data["avatar"] = $user_info->avatar;
+        // XSS 过滤：对评价内容进行 HTML 转义
+        if (isset($data['content'])) {
+            $data['content'] = htmlspecialchars($data['content'], ENT_QUOTES, 'UTF-8');
+        }
         // 审核状态
         $data["status"] = Config::get("commentCheck") ? 0 : 1;
         // 是否晒单

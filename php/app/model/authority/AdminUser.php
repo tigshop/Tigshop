@@ -20,6 +20,8 @@ class AdminUser extends Model
 {
     protected $pk = 'admin_id';
     protected $table = 'admin_user';
+    // 密码与初始密码不随接口输出，读取请用模型属性
+    protected $hidden = ['password', 'initial_password'];
     protected $json = ['extra', 'auth_list', 'menu_tag', 'order_export'];
     // 设置JSON数据返回数组
     protected $jsonAssoc = true;

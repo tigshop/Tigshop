@@ -586,8 +586,18 @@ class SalesStatisticsService extends BaseService
 
         $count = $query->count();
         $total_list = $query->select()->toArray();
+
+        // 字段白名单 + 排序方向白名单
+        $allowedFields = ['total_sales_amount', 'total_sales_num', 'product_name', 'product_sn'];
+        $sortField = $filter['sort_field'] ?? '';
+        if (!in_array($sortField, $allowedFields, true)) {
+            $sortField = 'total_sales_amount';
+        }
+        $sortOrder = strtolower((string)($filter['sort_order'] ?? 'desc'));
+        $sortOrder = $sortOrder === 'asc' ? 'asc' : 'desc';
+
         $list = $query->page($filter["page"],
-            $filter["size"])->orderRaw($filter["sort_field"] . ' ' . $filter["sort_order"])->select()->toArray();
+            $filter["size"])->orderRaw($sortField . ' ' . $sortOrder)->select()->toArray();
         $result = [
             "count" => $count,
             "list" => $list,

@@ -522,6 +522,8 @@ EOF;
     $config = str_replace('PORT=6379', 'PORT=' . $rbport, $config);
     $config = str_replace('PASSWORD =', 'PASSWORD =' .$rbpw , $config);
     $config = str_replace('SELECT = 1', 'SELECT = ' . $rbselect, $config);
+    // 登录 token 签名密钥，每个站点随机生成
+    $config = str_replace('SECRET=342b229ae8aae1f6559b98eec9d75319', 'SECRET = ' . bin2hex(random_bytes(16)), $config);
 
     @chmod(APP_DIR . '/.env', 0777); //数据库配置文件的地址
     try {

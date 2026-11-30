@@ -57,6 +57,7 @@ class LogisticsCompany extends AdminBaseController
         //$filter['shop_id'] = request()->shopId;
 
         $filterResult = $this->logisticsCompanyService->getFilterResult($filter);
+        $filterResult = array_map([$this->logisticsCompanyService, 'maskSecret'], $filterResult);
         $total = $this->logisticsCompanyService->getFilterCount($filter);
 
         return $this->success([
@@ -80,6 +81,7 @@ class LogisticsCompany extends AdminBaseController
         ], 'get');
 
         $filterResult = $this->logisticsCompanyService->getFilterResult($filter);
+        $filterResult = array_map([$this->logisticsCompanyService, 'maskSecret'], $filterResult);
 
         return $this->success(
            $filterResult
@@ -93,7 +95,7 @@ class LogisticsCompany extends AdminBaseController
     public function detail(): Response
     {
         $id =$this->request->all('id/d', 0);
-        $item = $this->logisticsCompanyService->getDetail($id);
+        $item = $this->logisticsCompanyService->maskSecret($this->logisticsCompanyService->getDetail($id)->toArray());
         return $this->success(
             $item
         );

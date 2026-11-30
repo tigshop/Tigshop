@@ -46,7 +46,7 @@ class PrintConfig extends AdminBaseController
             'template' => [],
         ]);
         $requestData['template'] = camelCase($requestData['template']);
-        $result = $this->printService->updateConfigs($id,$requestData);
+        $result = $this->printService->updateConfigs($id, (int)request()->shopId, $requestData);
         return $this->success($result);
     }
 
@@ -69,7 +69,7 @@ class PrintConfig extends AdminBaseController
         if ($id <= 0) {
             return $this->error('无效的ID');
         }
-        $result = $this->printService->getConfigsByPrintId($id);
+        $result = $this->printService->getConfigsByPrintId($id, (int)request()->shopId);
         $result['typeDesc'] = $this->printService->getPrintTypeDesc($result['type']);
         return $this->success($result);
     }

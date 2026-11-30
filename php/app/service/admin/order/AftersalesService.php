@@ -141,13 +141,19 @@ class AftersalesService extends BaseService
      * 获取详情
      *
      * @param int $id
+     * @param int|null $userId
      * @return array
      * @throws ApiException
      */
-    public function getDetail(int $id): array
+    public function getDetail(int $id, ?int $userId = null): array
     {
-        $result = Aftersales::with(["aftersales_items" => ['items'], "aftersales_log", 'orders', 'refund'])
-            ->append(['aftersales_type_name', "status_name"])->findOrEmpty($id);
+        $query = Aftersales::with(["aftersales_items" => ['items'], "aftersales_log", 'orders', 'refund'])
+            ->append(['aftersales_type_name', "status_name"])
+            ->where('aftersale_id', $id);
+        if ($userId !== null) {
+            $query->where('user_id', $userId);
+        }
+        $result = $query->findOrEmpty();
         if ($result->isEmpty()) {
             throw new ApiException(Util::lang('参数错误#id'));
         }
@@ -161,11 +167,15 @@ class AftersalesService extends BaseService
      * 获取详情
      *
      * @param int $id
+     * @param int|null $userId
      * @return array
      * @throws ApiException
      */
-    public function getDetailLog(int $id): object
+    public function getDetailLog(int $id, ?int $userId = null): object
     {
+        if ($userId !== null && !Aftersales::where('aftersale_id', $id)->where('user_id', $userId)->find()) {
+            throw new ApiException(Util::lang('参数错误#id'));
+        }
         $result = AftersalesLog::where('aftersale_id', $id)->order('log_id', 'asc')->select();
         return $result;
     }

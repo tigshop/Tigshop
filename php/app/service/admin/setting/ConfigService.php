@@ -29,11 +29,45 @@ class ConfigService extends BaseService
         'paypalSecret',
         'yabandpaySecretKey',
         'alipayRsaPrivateKey',
+        'alipayRsaPublicKey',
+        'alipayAppid',
+        'alipayMobileAppid',
+        'wechatPayMchid',
+        'wechatPaySubMchid',
+        'wechatPaySerialNo',
+        'wechatPayPublicKeyId',
+        'wechatPayAppId',
+        'wechatMiniProgramAppId',
+        'yabandpayUid',
+        'paypalClientId',
+        'yunpayUid',
         'kdniaoApiKey',
         'facebookClientSecret',
         'googleClientSecret',
         'wechatServerSecret',
-        'yunpaySecretKey'
+        'yunpaySecretKey',
+        'wechatAppId',
+        'wechatServerToken',
+        'facebookClientId',
+        'googleClientId',
+        'wechatMiniProgramAppId',
+        'wechatPayAppId',
+        'wechatPayMchid',
+        'wechatPaySerialNo',
+        'alipayAppid',
+        'alipayMobileAppid',
+        'alipayRsaPublicKey',
+        'paypalClientId',
+        'yabandpayUid',
+        'yunpayUid',
+        'smsKeyId',
+        'storageOssAccessKeyId',
+        'storageCosSecretId',
+        'kdniaoBusinessId',
+        'corpId',
+        'kefuWorkwxId',
+        'kefuYzfSign',
+        'smtpPass'
     ];
 
     public array $base_code = [
@@ -239,11 +273,15 @@ class ConfigService extends BaseService
     /**
      * 获取指定的的设置项
      * @param array $bizCodes
+     * @param bool $fillMissing 库里没有的配置项补空值，避免前端显示表单默认占位值
      * @return array
      */
-    public function getConfigByBizCode(array $bizCodes)
+    public function getConfigByBizCode(array $bizCodes, bool $fillMissing = false)
     {
         $data =  Config::whereIn('biz_code', $bizCodes)->column('biz_val', 'biz_code');
+        if ($fillMissing) {
+            $data = array_merge(array_fill_keys($bizCodes, ''), $data);
+        }
         return $this->dealConfigData($data);
     }
 
@@ -355,11 +393,15 @@ class ConfigService extends BaseService
     protected function maskMiddle(string $str, int $head = 4, int $tail = 4): string
     {
         $length = mb_strlen($str);
+        // 短值保留首尾会露出全部或大部分原文，直接整段打码
         if ($length <= $head + $tail) {
-            // 取前 $head 字符 + 后 $tail 字符，中间用 ****** 替代
-            $headPart = mb_substr($str, 0, $head);
-            $tailPart = mb_substr($str, -$tail);
-            return $headPart . '******' . $tailPart;
+            return '******';
+        }
+        // 首尾合计最多露出四分之一，避免中等长度的值被猜出
+        $head = min($head, intdiv($length, 8));
+        $tail = min($tail, intdiv($length, 8));
+        if ($head === 0 || $tail === 0) {
+            return '******';
         }
 
         return mb_substr($str, 0, $head) . '******' . mb_substr($str, -$tail);

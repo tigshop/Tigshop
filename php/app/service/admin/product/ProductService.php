@@ -61,6 +61,14 @@ class ProductService extends BaseService
         $filter['size'] = !empty($filter['size'] && $filter['size'] < 100) ? intval($filter['size']) : 100;
         $query = $this->filterQuery($filter)
             ->field('category_id,brand_id,product_tsn,market_price,virtual_sales,shipping_tpl_id,free_shipping,product_id,pic_url,pic_thumb,product_name,check_status,check_reason,shop_id,suppliers_id,product_type,product_sn,product_price,product_status,is_best,is_new,is_hot,product_stock,sort_order');
+
+        // 防御性校验：只允许 FIELD(product_id,1,2,3...) 这种形式
+        if (!empty($filter['sort_field_raw'])) {
+            if (!preg_match('/^field\(\s*product_id\s*,\s*\d+(?:\s*,\s*\d+)*\s*\)$/i', $filter['sort_field_raw'])) {
+                unset($filter['sort_field_raw']);
+            }
+        }
+
         if (isset($filter['sort_field_raw']) && !empty($filter['sort_field_raw'])) {
             $query->orderRaw($filter['sort_field_raw']);
         } elseif (isset($filter['sort_field']) && !empty($filter['sort_field'])) {

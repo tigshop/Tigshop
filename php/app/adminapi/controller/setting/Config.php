@@ -1200,7 +1200,7 @@ class Config extends AdminBaseController
             'yabanpayCurrency',
             'yabandpayUid',
             'yabandpaySecretKey',
-        ]);
+        ], true);
         return $this->success(
             $this->configService->fuzzyConfig($item)
         );
@@ -1231,7 +1231,7 @@ class Config extends AdminBaseController
             'useOffline',
             'offlinePayBank',
             'offlinePayCompany',
-        ]);
+        ], true);
         return $this->success(
             $this->configService->fuzzyConfig($item)
         );
@@ -1264,7 +1264,7 @@ class Config extends AdminBaseController
             'paypalClientId',
             'paypalSecret',
             'paypalCurrencyList',
-        ]);
+        ], true);
         $item['paypalCurrencyList'] = !empty($item['paypalCurrencyList']) ? json_decode($item['paypalCurrencyList'], true):[];
         return $this->success(
             $this->configService->fuzzyConfig($item)
@@ -1296,7 +1296,7 @@ class Config extends AdminBaseController
             'useYunpay',
             'yunpayUid',
             'yunpaySecretKey',
-        ]);
+        ], true);
         return $this->success(
             $this->configService->fuzzyConfig($item)
         );

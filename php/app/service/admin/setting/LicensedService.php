@@ -31,15 +31,17 @@ class LicensedService extends BaseService
      * 更新授权
      * @return true
      */
-    public function update(string $licensed)
+    public function update(string $licensed, string $domain)
     {
         //改成从官网获取授权码
         //线上
-        $url = 'www.tigshop.com/api/user/auth_credentials/check';
+        $url = 'api.tigshop.com/index/user/auth_credentials/check';
         //本地
-        //$url = '192.168.5.106:9156/index/user/auth_credentials/check';
+        //$url = 'http://127.0.0.1/api/user/auth_credentials/check';
         $params = [
             'sn' => $licensed,
+            'domain' => $domain,
+            'version' => 'v2'
         ];
         $res = Http::get($url, $params);
         if(!is_json($res)) {
@@ -61,7 +63,7 @@ class LicensedService extends BaseService
         $insert['licensedTypeName'] = $license['licensedTypeName'];
         $insert['deCopyright'] = $license['deCopyright'];
         $insert['isEnterprise'] = $license['isEnterprise'];
-        $insert['authorizedDomain'] = $license['authorizedDomain'];
+        $insert['authorizedDomain'] = $license['authorizedDomain']??[];
         $insert['license'] = $license['license']?? $licensed;
         $insert['holder'] = $license['holder'];
         $insert['releaseTime'] = $license['releaseTime'] ?? 0;

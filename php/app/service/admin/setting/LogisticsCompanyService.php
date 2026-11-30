@@ -15,6 +15,7 @@ use app\model\setting\LogisticsCompany;
 use app\service\common\BaseService;
 use exceptions\ApiException;
 use log\AdminLog;
+use utils\Util;
 
 /**
  * 物流公司服务类
@@ -97,6 +98,37 @@ class LogisticsCompanyService extends BaseService
     }
 
     /**
+     * 脱敏电子面单客户密码
+     * @param array $item
+     * @return array
+     */
+    public function maskSecret(array $item): array
+    {
+        if (!empty($item['customer_pwd'])) {
+            $item['customer_pwd'] = Util::maskMiddleHalf((string)$item['customer_pwd']);
+        }
+        return $item;
+    }
+
+    /**
+     * 提交的客户密码等于已存值的掩码（未修改）时还原为原值
+     * @param int $id
+     * @param array $data
+     * @return array
+     */
+    public function restoreMaskedSecret(int $id, array $data): array
+    {
+        if (!isset($data['customer_pwd']) || $data['customer_pwd'] === '') {
+            return $data;
+        }
+        $stored = (string)LogisticsCompany::where('logistics_id', $id)->value('customer_pwd');
+        if ($stored !== '' && $data['customer_pwd'] === Util::maskMiddleHalf($stored)) {
+            $data['customer_pwd'] = $stored;
+        }
+        return $data;
+    }
+
+    /**
      * 获取名称
      *
      * @param int $id
@@ -133,6 +165,7 @@ class LogisticsCompanyService extends BaseService
         if (!$id) {
             throw new ApiException(/** LANG */'#id错误');
         }
+        $data = $this->restoreMaskedSecret($id, $data);
         $result = LogisticsCompany::where('logistics_id', $id)->save($data);
         AdminLog::add('更新物流公司:' . $this->getName($id));
         return $result !== false;

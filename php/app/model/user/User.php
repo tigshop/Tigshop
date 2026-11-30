@@ -19,6 +19,8 @@ class User extends Model
 {
     protected $pk = 'user_id';
     protected $table = 'user';
+    // 密码不随接口输出，读取请用模型属性
+    protected $hidden = ['password'];
 	protected $json = ["history_product_ids"];
 	protected $jsonAssoc = true;
 

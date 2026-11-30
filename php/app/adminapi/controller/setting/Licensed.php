@@ -85,9 +85,10 @@ class Licensed extends AdminBaseController
     {
         $data = $this->request->only([
             'license' => '',
+            'domain' => ''
         ], 'post');
 
-        $result = $this->licensedService->update($data['license']);
+        $result = $this->licensedService->update($data['license'], $data['domain']);
         if ($result) {
             return $this->success();
         } else {
