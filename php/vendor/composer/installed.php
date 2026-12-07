@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'topthink/think',
-        'pretty_version' => 'dev-00086fb51052c31cb102f5fccd97269aec31c872',
-        'version' => 'dev-00086fb51052c31cb102f5fccd97269aec31c872',
-        'reference' => '00086fb51052c31cb102f5fccd97269aec31c872',
+        'pretty_version' => 'dev-cc64afadeec7584294492387ca6b4228dec272cb',
+        'version' => 'dev-cc64afadeec7584294492387ca6b4228dec272cb',
+        'reference' => 'cc64afadeec7584294492387ca6b4228dec272cb',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -1981,9 +1981,9 @@
             'dev_requirement' => false,
         ),
         'topthink/think' => array(
-            'pretty_version' => 'dev-00086fb51052c31cb102f5fccd97269aec31c872',
-            'version' => 'dev-00086fb51052c31cb102f5fccd97269aec31c872',
-            'reference' => '00086fb51052c31cb102f5fccd97269aec31c872',
+            'pretty_version' => 'dev-cc64afadeec7584294492387ca6b4228dec272cb',
+            'version' => 'dev-cc64afadeec7584294492387ca6b4228dec272cb',
+            'reference' => 'cc64afadeec7584294492387ca6b4228dec272cb',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

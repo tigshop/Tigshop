@@ -128,7 +128,9 @@ class WechatPayService extends PayService
             if ($query_data['trade_state'] == 'SUCCESS') {
                 //支付成功--设置订单未已支付
                 $pay_sn = $query_data['out_trade_no'];
-                app(PaymentService::class)->paySuccess($pay_sn, $query_data['transaction_id'], $query_data['appid']);
+                // 兼容服务商模式（返回sp_appid）和普通模式（返回appid）
+                $appid = $query_data['appid'] ?? ($query_data['sp_appid'] ?? '');
+                app(PaymentService::class)->paySuccess($pay_sn, $query_data['transaction_id'], $appid);
                 return ['code' => 'SUCCESS', 'message' => Util::lang('支付成功')];
             }
             return ['code' => 'FAIL', 'message' => Util::lang('失败')];
@@ -283,11 +285,11 @@ class WechatPayService extends PayService
     public function getPayData(string $out_trade_no, float $total_fee, string $notify_url = '', string $openid = '', int $is_wap = 0): array
     {
 
-        $total_fee = intval($total_fee * 100);
+        $total_fee = intval(round($total_fee * 100));
         //查询是否是服务商模式
         $config = Config::getConfig();
         $wechat_mchid_type = $config['wechatMchidType'] ?? 1;
-        $sp_mchid = $config['wechatPaySubMchid'];
+        $sp_mchid = $config['wechatPaySubMchid'] ?? '';
         if ($wechat_mchid_type == 2 && !empty($sp_mchid)) {
             //服务商模式
             $data = [
@@ -343,8 +345,8 @@ class WechatPayService extends PayService
      */
     public function getRefundData(string $out_trade_no, string $refund_sn, float $refund = 0, float $total = 0): array
     {
-        $refund = intval($refund * 100);
-        $total = intval($total * 100);
+        $refund = intval(round($refund * 100));
+        $total = intval(round($total * 100));
         $data = [
             'out_trade_no' => $out_trade_no,
             'out_refund_no' => $refund_sn, //做日志处理,需校验是否重复
